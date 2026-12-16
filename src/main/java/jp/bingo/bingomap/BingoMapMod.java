@@ -219,7 +219,7 @@ public class BingoMapMod implements ModInitializer {
                 ItemStack st = inv.getItem(i);
                 if (st.isEmpty()) continue;
                 CustomData existing = st.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY);
-                if (existing.contains("bingo_creative")) continue;
+                if (existing.copyTag().contains("bingo_creative")) continue;
                 CompoundTag tag = existing.copyTag();
                 tag.putBoolean("bingo_creative", true);
                 st.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
